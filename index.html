@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Riseonic Realty Real Estate Broker LLC — Dubai, UAE</title>
+  <meta name="description" content="Riseonic Realty Real Estate Broker LLC offers property management &amp; development, sales, and asset management across the UAE's most sought-after and iconic locations." />
+  <meta name="theme-color" content="#0A0A0B" />
+
+  <!-- =========================================================
+       FONTS: Condensed Display (Anton), Editorial Italic Serif
+       (Instrument Serif), Technical Mono (JetBrains Mono),
+       and clean sans body (Plus Jakarta Sans).
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+
+  <!-- SVG Filters: Liquid Ripple Displacement for Desktop Area Hover -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-ripple-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="ripple-turbulence" type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap id="ripple-displacement" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle Animated Film Grain & Architectural Editorial Grid Lines -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="editorial-grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Thin Gold Scroll-Progress Line -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring">
+      <span class="cursor-label" id="cursor-label"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       0. PRELOADER
+       Black screen, 0–100 counter in huge type, logo +
+       "RISEONIC REALTY" letter-by-letter reveal, then curtains split.
+       ========================================================= -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading Riseonic Realty">
+    <div class="preloader-curtain preloader-curtain--top" aria-hidden="true"></div>
+    <div class="preloader-curtain preloader-curtain--bottom" aria-hidden="true"></div>
+
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <img src="images/logo.png" alt="Riseonic Realty Logo" class="preloader-logo" width="96" height="65" />
+        <div class="preloader-title" id="preloader-title" aria-label="RISEONIC REALTY"></div>
+        <span class="mono-label preloader-sub">REAL ESTATE BROKER LLC · DUBAI, UAE</span>
+      </div>
+
+      <div class="preloader-counter-wrap">
+        <span class="mono-label preloader-status">LOADING EXPERIENCE</span>
+        <div class="preloader-counter" id="preloader-counter">000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVBAR & FULL-SCREEN OVERLAY MENU
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand" data-cursor="View" aria-label="Riseonic Realty Home">
+      <img src="images/logo.png" alt="Riseonic Realty" class="nav-logo" width="52" height="35" />
+      <span class="nav-brand-text">
+        <span class="nav-brand-name">RISEONIC REALTY</span>
+        <span class="mono-label nav-brand-sub">DUBAI · UAE</span>
+      </span>
+    </a>
+
+    <button type="button" class="menu-toggle magnetic-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu-overlay" data-cursor="View">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-lines" aria-hidden="true">
+        <span></span><span></span>
+      </span>
+    </button>
+  </header>
+
+  <nav class="menu-overlay" id="menu-overlay" aria-label="Primary navigation" aria-hidden="true">
+    <div class="menu-overlay-inner">
+      <div class="menu-header-row">
+        <span class="mono-label">NAVIGATION / INDEX</span>
+        <span class="mono-label">DUBAI · ABU DHABI · SHARJAH · AJMAN</span>
+      </div>
+
+      <ul class="menu-links" id="menu-links">
+        <li><a href="#hero" class="menu-link"><span class="menu-num">00</span><span class="menu-word">Opening</span><span class="menu-serif">Film</span></a></li>
+        <li><a href="#chapters" class="menu-link"><span class="menu-num">01</span><span class="menu-word">Three</span><span class="menu-serif">Chapters</span></a></li>
+        <li><a href="#areas" class="menu-link"><span class="menu-num">02</span><span class="menu-word">Popular</span><span class="menu-serif">Areas</span></a></li>
+        <li><a href="#for-sale" class="menu-link"><span class="menu-num">03</span><span class="menu-word">For</span><span class="menu-serif">Sale</span></a></li>
+        <li><a href="#about" class="menu-link"><span class="menu-num">04</span><span class="menu-word">About</span><span class="menu-serif">Riseonic</span></a></li>
+        <li><a href="#guide" class="menu-link"><span class="menu-num">05</span><span class="menu-word">Market</span><span class="menu-serif">Guide</span></a></li>
+        <li><a href="#testimonials" class="menu-link"><span class="menu-num">06</span><span class="menu-word">Client</span><span class="menu-serif">Stories</span></a></li>
+        <li><a href="#footer" class="menu-link"><span class="menu-num">07</span><span class="menu-word">Direct</span><span class="menu-serif">Contact</span></a></li>
+      </ul>
+
+      <div class="menu-footer-row">
+        <div>
+          <span class="mono-label">OFFICE</span>
+          <p>1603 Lake Central Tower, Marasi Drive, Business Bay, Dubai</p>
+        </div>
+        <div>
+          <span class="mono-label">DIRECT LINE</span>
+          <p><a href="tel:+971565361662" class="drawn-link">+971 56 536 1662</a></p>
+        </div>
+        <div>
+          <span class="mono-label">EMAIL</span>
+          <p><a href="mailto:Contact@riseonic.ae" class="drawn-link">Contact@riseonic.ae</a></p>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="smooth-content">
+
+    <!-- =========================================================
+         1. HERO
+         - Video v1 masked inside "FIND YOUR DREAM HOME" letters
+         - Dim full-screen v1 copy behind it
+         - Subtle letter counter-mouse parallax on desktop
+         ========================================================= -->
+    <section class="hero" id="hero">
+      <!-- Dim Full-Screen Background Video (v1) -->
+      <div class="hero-bg-media" aria-hidden="true">
+        <video
+          id="hero-bg-video"
+          class="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="images/posters/poster-1.jpg"
+        >
+          <source src="vidies/pexels-media-30481177.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-top-bar">
+          <span class="mono-label hero-welcome">Welcome to Riseonic Realty</span>
+          <span class="mono-label hero-coords">25.1865° N · 55.2744° E</span>
+        </div>
+
+        <div class="hero-center">
+          <!-- Interactive Video-in-Text Mask Stage -->
+          <div class="hero-headline-stage" id="hero-headline-stage" data-cursor="Play">
+            <canvas id="hero-text-canvas" class="hero-text-canvas" aria-hidden="true"></canvas>
+            <!-- Accessible semantic heading & automatic fallback if video mask is unavailable -->
+            <h1 class="hero-headline-fallback" id="hero-headline-fallback">
+              FIND YOUR<br />DREAM HOME
+            </h1>
+          </div>
+
+          <p class="hero-sub-serif">in the UAE</p>
+          <p class="mono-label hero-cities">DUBAI · ABU DHABI · SHARJAH · AJMAN</p>
+
+          <div class="hero-actions">
+            <a href="#for-sale" class="btn-primary magnetic-btn" data-cursor="View">
+              <span>View properties</span>
+              <span class="btn-arrow" aria-hidden="true">↘</span>
+            </a>
+            <a href="https://wa.me/971565361662?text=Hello%20Riseonic%20Realty%2C%20I%20would%20like%20to%20enquire%20about%20properties%20in%20the%20UAE." target="_blank" rel="noopener noreferrer" class="btn-ghost magnetic-btn" data-cursor="View">
+              <span>WhatsApp us</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <span class="mono-label">RISEONIC REALTY REAL ESTATE BROKER LLC</span>
+          <a href="#chapters" class="scroll-cue drawn-link" data-cursor="View">
+            <span class="mono-label">SCROLL TO BEGIN</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. CHAPTERS (3 Pinned Full-Screen Chapters)
+         - Circular clip-path reveal tied to scroll
+         - v2 video scroll-scrubbed in Chapter 1
+         - Word-by-word text reveal
+         ========================================================= -->
+    <section class="chapters-section" id="chapters" aria-label="Our Services Chapters">
+      <div class="chapters-stage" id="chapters-stage">
+
+        <!-- CHAPTER 01 / SALES -->
+        <article class="chapter-panel chapter-panel--1 is-active" id="chapter-1" data-chapter="1">
+          <div class="chapter-media">
+            <video
+              id="chapter-1-video"
+              class="chapter-video desktop-only-video"
+              muted
+              playsinline
+              preload="metadata"
+              poster="images/posters/poster-2.jpg"
+              data-src="vidies/pexels-media-32200837.mp4"
+            ></video>
+            <img src="images/posters/poster-2.jpg" alt="" class="chapter-poster-fallback" aria-hidden="true" />
+            <div class="chapter-scrim"></div>
+          </div>
+          <div class="chapter-content">
+            <div class="chapter-meta">
+              <span class="mono-label chapter-tag">CHAPTER 01 / SALES</span>
+              <span class="mono-label chapter-index">01 — 03</span>
+            </div>
+            <h2 class="chapter-headline">CURATED <span class="serif-italic">Residences</span><br />ACROSS THE UAE</h2>
+            <p class="chapter-copy word-reveal-text">
+              Search homes for sale in your local area by price, amenities, or other features. Riseonic Realty will show you the sales history and provide helpful advice.
+            </p>
+          </div>
+        </article>
+
+        <!-- CHAPTER 02 / PROPERTY MANAGEMENT & DEVELOPMENT -->
+        <article class="chapter-panel chapter-panel--2" id="chapter-2" data-chapter="2">
+          <div class="chapter-media">
+            <video
+              id="chapter-2-video"
+              class="chapter-video desktop-only-video lazy-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="images/posters/poster-1.jpg"
+              data-src="vidies/pexels-media-30481177.mp4"
+            ></video>
+            <img src="images/posters/poster-1.jpg" alt="" class="chapter-poster-fallback" aria-hidden="true" />
+            <div class="chapter-scrim chapter-scrim--deep"></div>
+          </div>
+          <div class="chapter-content">
+            <div class="chapter-meta">
+              <span class="mono-label chapter-tag">CHAPTER 02 / PROPERTY MANAGEMENT &amp; DEVELOPMENT</span>
+              <span class="mono-label chapter-index">02 — 03</span>
+            </div>
+            <h2 class="chapter-headline">ARCHITECTURAL <span class="serif-italic">Stewardship</span><br />&amp; DEVELOPMENT</h2>
+            <p class="chapter-copy word-reveal-text">
+              End-to-end property management and bespoke development, elevating residential and commercial landmarks across Dubai, Abu Dhabi, Sharjah, and Ajman.
+            </p>
+          </div>
+        </article>
+
+        <!-- CHAPTER 03 / ASSET MANAGEMENT -->
+        <article class="chapter-panel chapter-panel--3" id="chapter-3" data-chapter="3">
+          <div class="chapter-media">
+            <video
+              id="chapter-3-video"
+              class="chapter-video desktop-only-video lazy-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="images/posters/poster-2.jpg"
+              data-src="vidies/pexels-media-32200837.mp4"
+            ></video>
+            <img src="images/posters/poster-2.jpg" alt="" class="chapter-poster-fallback" aria-hidden="true" />
+            <div class="chapter-scrim chapter-scrim--gold"></div>
+          </div>
+          <div class="chapter-content">
+            <div class="chapter-meta">
+              <span class="mono-label chapter-tag">CHAPTER 03 / ASSET MANAGEMENT</span>
+              <span class="mono-label chapter-index">03 — 03</span>
+            </div>
+            <h2 class="chapter-headline">ENDURING <span class="serif-italic">Asset</span><br />MANAGEMENT</h2>
+            <p class="chapter-copy word-reveal-text">
+              Discreet, strategic asset management designed to protect and compound real estate value in the UAE's most sought-after and iconic locations.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. KINETIC MARQUEE
+         - Two rows of huge outlined text moving opposite directions
+         - Velocity reacts to scroll speed
+         ========================================================= -->
+    <section class="marquee-section" id="marquee" aria-label="Emirates Portfolio Ticker">
+      <div class="marquee-track-wrap">
+        <div class="marquee-row" data-direction="1">
+          <div class="marquee-inner">
+            <span>DUBAI · ABU DHABI · SHARJAH · AJMAN · BUSINESS BAY · MARINA ·&nbsp;</span>
+            <span>DUBAI · ABU DHABI · SHARJAH · AJMAN · BUSINESS BAY · MARINA ·&nbsp;</span>
+          </div>
+        </div>
+        <div class="marquee-row marquee-row--reverse" data-direction="-1">
+          <div class="marquee-inner">
+            <span>DUBAI · ABU DHABI · SHARJAH · AJMAN · BUSINESS BAY · MARINA ·&nbsp;</span>
+            <span>DUBAI · ABU DHABI · SHARJAH · AJMAN · BUSINESS BAY · MARINA ·&nbsp;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. POPULAR AREAS IN DUBAI
+         - Pinned horizontal gallery (swipe slider on mobile)
+         - Liquid ripple hover on desktop
+         - Rotating / 3D-tilting cutaway city disc (images/city-disc.png)
+         ========================================================= -->
+    <section class="areas-section" id="areas">
+      <div class="areas-header">
+        <div class="areas-header-left">
+          <span class="mono-label section-kicker">04 / POPULAR AREAS IN DUBAI</span>
+          <h2 class="section-headline">ICONIC <span class="serif-italic">Districts</span><br />OF DUBAI</h2>
+          <p class="areas-intro">
+            Explore Dubai's defining waterfronts, skyline corridors, and master-planned communities. Drag or scroll through each address.
+          </p>
+        </div>
+
+        <!-- 3D-Tilting Cutaway City Disc -->
+        <div class="city-disc-stage" id="city-disc-stage" data-cursor="View">
+          <div class="city-disc-orbit" aria-hidden="true"></div>
+          <img
+            src="images/city-disc.png"
+            alt="Isometric cutaway city disc of Dubai"
+            class="city-disc-img"
+            id="city-disc-img"
+            loading="lazy"
+            width="450"
+            height="440"
+          />
+          <span class="mono-label city-disc-caption">DUBAI / TOPOGRAPHY SLICE</span>
+        </div>
+      </div>
+
+      <div class="areas-gallery-viewport" id="areas-gallery-viewport" data-cursor="Drag">
+        <div class="areas-track" id="areas-track">
+          <!-- Populated dynamically from DUBAI_AREAS config in js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FOR SALE
+         - Minimal Search Homes bar (Area, Type, Budget)
+         - Property cards with clear [PLACEHOLDER] tags & WhatsApp Enquire
+         ========================================================= -->
+    <section class="for-sale-section" id="for-sale">
+      <div class="for-sale-layout">
+        <div class="for-sale-sticky-col">
+          <span class="mono-label section-kicker">05 / PORTFOLIO</span>
+          <h2 class="section-headline">HOMES <span class="serif-italic">For</span><br />SALE</h2>
+          <p class="for-sale-note">
+            Representative listings below use placeholder details pending live inventory feed integration.
+          </p>
+
+          <!-- Minimal Search Homes Bar -->
+          <form class="search-homes-bar" id="search-homes-bar" onsubmit="return false;" aria-label="Search homes">
+            <div class="filter-field">
+              <label for="filter-area" class="mono-label">AREA</label>
+              <select id="filter-area" name="area">
+                <option value="all">All Dubai Areas</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-type" class="mono-label">TYPE</label>
+              <select id="filter-type" name="type">
+                <option value="all">All Property Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Villa">Villa</option>
+                <option value="Townhouse">Townhouse</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-budget" class="mono-label">BUDGET (AED)</label>
+              <select id="filter-budget" name="budget">
+                <option value="all">All Placeholder Tiers</option>
+                <option value="tier-1">Tier I — [AED PLACEHOLDER]</option>
+                <option value="tier-2">Tier II — [AED PLACEHOLDER]</option>
+                <option value="tier-3">Tier III — [AED PLACEHOLDER]</option>
+              </select>
+            </div>
+
+            <button type="button" class="filter-reset drawn-link" id="filter-reset">
+              <span class="mono-label">RESET FILTERS</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="listings-grid" id="listings-grid">
+          <!-- Populated dynamically from FOR_SALE_LISTINGS config in js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ABOUT (Split Reveal)
+         - Left: Tall v3 video opening via clip-path
+         - Right: Exact copy + big outlined count-up placeholder metric
+         ========================================================= -->
+    <section class="about-section" id="about">
+      <div class="about-grid">
+        <div class="about-media-col">
+          <div class="about-video-frame" id="about-video-frame" data-cursor="Play">
+            <video
+              id="about-video"
+              class="about-video desktop-only-video lazy-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="images/posters/poster-2.jpg"
+              data-src="vidies/pexels-media-32200837.mp4"
+            ></video>
+            <img src="images/posters/poster-2.jpg" alt="Dubai luxury residential architecture" class="about-poster-fallback" loading="lazy" />
+          </div>
+          <span class="mono-label about-frame-caption">RISEONIC REALTY · ARCHITECTURAL ARCHIVE</span>
+        </div>
+
+        <div class="about-copy-col">
+          <span class="mono-label section-kicker">06 / ABOUT THE BROKERAGE</span>
+          <h2 class="section-headline">CRAFTING <span class="serif-italic">Iconic</span><br />UAE PORTFOLIOS</h2>
+          <p class="about-statement">
+            Riseonic Realty Real Estate Broker LLC offers property management &amp; development, sales, and asset management, all across the UAE's most sought-after and iconic locations.
+          </p>
+
+          <div class="about-stat-block">
+            <div class="about-stat-number" id="about-counter" data-placeholder-final="[XX]+">00</div>
+            <div class="about-stat-meta">
+              <span class="mono-label">[PLACEHOLDER — PORTFOLIO STATISTIC]</span>
+              <p class="about-stat-caption">Replace with verified brokerage milestone (e.g. years, AED volume, or managed residences).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. GUIDE FOR BUYERS AND SELLERS
+         - Two large panels: "For buyers" and "For sellers"
+         - Hover/tap reveals short checklist (placeholder items)
+         ========================================================= -->
+    <section class="guide-section" id="guide">
+      <div class="guide-header">
+        <span class="mono-label section-kicker">07 / ADVISORY</span>
+        <h2 class="section-headline">MARKET <span class="serif-italic">Guide</span></h2>
+      </div>
+
+      <div class="guide-panels">
+        <article class="guide-panel" tabindex="0" role="button" aria-expanded="false" data-cursor="View">
+          <div class="guide-panel-top">
+            <span class="mono-label">ADVISORY 01 / ACQUISITION</span>
+            <span class="guide-toggle-hint mono-label">HOVER OR TAP</span>
+          </div>
+          <h3 class="guide-title">For <span class="serif-italic">buyers</span></h3>
+          <p class="guide-lead">
+            Get immediate access to find the best homes for sale, information on market trends, open houses and homes in progress.
+          </p>
+          <ul class="guide-checklist" aria-label="Buyer checklist">
+            <li><span>01</span> [PLACEHOLDER — Private viewing &amp; off-market dossier access]</li>
+            <li><span>02</span> [PLACEHOLDER — Area sales history &amp; yield benchmark briefing]</li>
+            <li><span>03</span> [PLACEHOLDER — Developer due diligence &amp; escrow guidance]</li>
+            <li><span>04</span> [PLACEHOLDER — End-to-end Dubai Land Department transfer support]</li>
+          </ul>
+        </article>
+
+        <article class="guide-panel" tabindex="0" role="button" aria-expanded="false" data-cursor="View">
+          <div class="guide-panel-top">
+            <span class="mono-label">ADVISORY 02 / DISPOSITION</span>
+            <span class="guide-toggle-hint mono-label">HOVER OR TAP</span>
+          </div>
+          <h3 class="guide-title">For <span class="serif-italic">sellers</span></h3>
+          <p class="guide-lead">
+            Get immediate access to find the best homes for sale, information on market trends, open houses and homes in progress.
+          </p>
+          <ul class="guide-checklist" aria-label="Seller checklist">
+            <li><span>01</span> [PLACEHOLDER — Evidence-based comparative market valuation]</li>
+            <li><span>02</span> [PLACEHOLDER — Editorial film &amp; architectural photography production]</li>
+            <li><span>03</span> [PLACEHOLDER — Targeted outreach to qualified UAE &amp; global buyers]</li>
+            <li><span>04</span> [PLACEHOLDER — Structured negotiation &amp; handover coordination]</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. TESTIMONIALS
+         - Horizontal drag carousel
+         - First quote: Oliver, Customer, Palace Residences + [PLACEHOLDER]
+         ========================================================= -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="testimonials-header">
+        <div>
+          <span class="mono-label section-kicker">08 / CLIENT VOICES</span>
+          <h2 class="section-headline">WHAT OUR <span class="serif-italic">Customers</span><br />ARE SAYING</h2>
+        </div>
+        <p class="testimonials-sub">
+          Buy or sell your home with our agents. Our agents are knowledgeable, professional and dedicated to everyone's satisfaction!
+        </p>
+      </div>
+
+      <div class="testimonials-viewport" id="testimonials-viewport" data-cursor="Drag">
+        <div class="testimonials-track" id="testimonials-track">
+          <article class="testimonial-card">
+            <div class="testimonial-top">
+              <span class="mono-label">01 / VERIFIED CLIENT</span>
+              <span class="mono-label">PALACE RESIDENCES · DUBAI</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              “I had the pleasure of working with Riseonic Realty for my recent property purchase in Dubai, the Palace Residences. <span class="placeholder-inline">[PLACEHOLDER for the rest of the review]</span>”
+            </blockquote>
+            <footer class="testimonial-author">
+              <strong>Oliver</strong>
+              <span class="mono-label">Customer</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card testimonial-card--placeholder">
+            <div class="testimonial-top">
+              <span class="mono-label">02 / CLIENT STORY</span>
+              <span class="mono-label">[PLACEHOLDER]</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              “<span class="placeholder-inline">[PLACEHOLDER — Client review for Dubai Marina / Business Bay transaction to be added.]</span>”
+            </blockquote>
+            <footer class="testimonial-author">
+              <strong>[Client Name — Placeholder]</strong>
+              <span class="mono-label">[Role — Placeholder]</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card testimonial-card--placeholder">
+            <div class="testimonial-top">
+              <span class="mono-label">03 / CLIENT STORY</span>
+              <span class="mono-label">[PLACEHOLDER]</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              “<span class="placeholder-inline">[PLACEHOLDER — Client review for property or asset management client to be added.]</span>”
+            </blockquote>
+            <footer class="testimonial-author">
+              <strong>[Client Name — Placeholder]</strong>
+              <span class="mono-label">[Role — Placeholder]</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. FINALE
+         - Full-screen "[LET'S FIND YOUR HOME]" filling outline -> solid gold
+         - Large magnetic circular "Let's talk" button (WhatsApp)
+         ========================================================= -->
+    <section class="finale-section" id="finale">
+      <div class="finale-inner">
+        <span class="mono-label section-kicker">09 / PRIVATE CONSULTATION</span>
+
+        <div class="finale-headline-wrap" id="finale-headline-wrap">
+          <h2 class="finale-text finale-text--outline" aria-hidden="true">LET'S FIND YOUR HOME</h2>
+          <h2 class="finale-text finale-text--fill" id="finale-text-fill">LET'S FIND YOUR HOME</h2>
+        </div>
+
+        <a
+          href="https://wa.me/971565361662?text=Hello%20Riseonic%20Realty%2C%20let's%20talk%20about%20finding%20a%20home%20in%20the%20UAE."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="finale-orb-btn magnetic-btn"
+          data-cursor="View"
+        >
+          <span class="finale-orb-text">Let's talk</span>
+          <span class="mono-label finale-orb-sub">WHATSAPP</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       10. FOOTER (Deep Burgundy-Brown #2B1A1D)
+       - Links, Cities, Contact Us, Social Icons
+       - Giant cropped "RISEONIC" rising on scroll
+       - Copyright line (no multilanguage switcher)
+       ========================================================= -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="mono-label footer-label">LINKS</span>
+        <ul class="footer-list">
+          <li><a href="#for-sale" class="drawn-link">Properties</a></li>
+          <li><a href="#areas" class="drawn-link">Communities</a></li>
+          <li><button type="button" class="drawn-link footer-link-btn" id="open-privacy">Privacy Policy</button></li>
+          <li><a href="#about" class="drawn-link">About Us</a></li>
+          <li><a href="#finale" class="drawn-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="mono-label footer-label">CITIES</span>
+        <ul class="footer-list footer-cities-list">
+          <li>Dubai</li>
+          <li>Abu Dhabi</li>
+          <li>Sharjah</li>
+          <li>Ajman</li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--contact">
+        <span class="mono-label footer-label">CONTACT US</span>
+        <address class="footer-address">
+          <p>1603 Lake Central Tower, Marasi Drive,<br />Business Bay, Dubai</p>
+          <p><a href="tel:+971565361662" class="drawn-link">+971 56 536 1662</a></p>
+          <p><a href="mailto:Contact@riseonic.ae" class="drawn-link">Contact@riseonic.ae</a></p>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <span class="mono-label footer-label">FOLLOW</span>
+        <div class="footer-socials" aria-label="Social media">
+          <a href="#" aria-label="Facebook" class="social-icon magnetic-btn" data-cursor="View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="X" class="social-icon magnetic-btn" data-cursor="View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="social-icon magnetic-btn" data-cursor="View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-icon magnetic-btn" data-cursor="View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-icon magnetic-btn" data-cursor="View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="footer-wordmark" id="footer-wordmark">RISEONIC</div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="mono-label">© Riseonic Real Estate. All rights reserved. Designed by KORE.</p>
+      <a href="#hero" class="drawn-link mono-label">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Desktop) -->
+  <a
+    href="https://wa.me/971565361662?text=Hello%20Riseonic%20Realty%2C%20I%20would%20like%20assistance%20with%20UAE%20real%20estate."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp magnetic-btn"
+    aria-label="Chat on WhatsApp"
+    data-cursor="View"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span class="mono-label">WHATSAPP</span>
+  </a>
+
+  <!-- Sticky Mobile Bottom Bar (max-width: 900px) -->
+  <div class="mobile-sticky-bar" aria-label="Quick Contact Actions">
+    <a href="tel:+971565361662" class="mobile-bar-btn mobile-bar-btn--call">
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/971565361662?text=Hello%20Riseonic%20Realty%2C%20I%20would%20like%20to%20enquire%20about%20a%20property." target="_blank" rel="noopener noreferrer" class="mobile-bar-btn mobile-bar-btn--wa">
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Minimal Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="mono-label">LEGAL / PRIVACY</span>
+        <button type="button" class="modal-close" id="close-privacy" aria-label="Close Privacy Policy">✕</button>
+      </div>
+      <h3 id="privacy-title" class="section-headline">PRIVACY <span class="serif-italic">Policy</span></h3>
+      <p class="modal-body">
+        Riseonic Realty Real Estate Broker LLC respects your privacy. Enquiries initiated via phone, email (Contact@riseonic.ae), or WhatsApp (+971 56 536 1662) are used solely to respond to your real estate consultation requests in the United Arab Emirates.
+      </p>
+      <p class="modal-body placeholder-inline">
+        [PLACEHOLDER — Insert full UAE PDPL / brokerage privacy policy clauses prior to production launch.]
+      </p>
+    </div>
+  </div>
+
+  <!-- Pinned CDN Libraries: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
